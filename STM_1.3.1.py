@@ -1,4 +1,4 @@
-# Simple_Task_Manager ver1.3 by VS
+# Simple_Task_Manager ver1.3.1 by VASK-001
 # добавлена запись списков дел в файл my_tasks.txt и загрузка из него при старте
 import tkinter as tk
 from datetime import datetime
@@ -70,17 +70,36 @@ def load_tasks():
                 elif line and current_section == "done" and not line.startswith("==="):
                     done_listBox.insert(tk.END, line)
 
+
 def exit_program():
     save_tasks()
-    exit_label = tk.Label(root, text="Списки дел сохранены. До новых встреч!",
-                         fg="green", font=("Arial", 12))
+
+    # Базовый текст сообщения
+    base_text = "Списки дел сохранены. До новых встреч !      "
+
+    # Создаём метку с базовым текстом и начальным значением таймера
+    exit_label = tk.Label(root, text=base_text + "7",
+                          fg="green", font=("Arial", 12))
     exit_label.pack(pady=10)
     exit_button.pack_forget()  # Скрываем кнопку выхода
+
+    # Функция обновления отсчёта
+    def update_countdown(count):
+        if count > 0:
+            # Обновляем только цифру в конце строки
+            exit_label.config(text=base_text + str(count))
+            # Планируем следующее обновление через 1 секунду
+            root.after(1000, update_countdown, count - 1)
+
+    # Запускаем отсчёт
+    update_countdown(7)
+
+    # Закрытие программы через 7 секунд
     root.after(7000, lambda: [exit_label.pack_forget(), root.destroy()])
 # --------------------------------------------------------------------
 
 root = tk.Tk()
-SetupW('Список дел    v 1.3', 500, 650)  # Увеличили высоту окна
+SetupW('Список дел    v 1.3.1', 500, 650)  # Увеличили высоту окна
 
 # Обработка горячих клавиш
 root.bind("<Return>", add_task)
